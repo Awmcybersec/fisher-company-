@@ -1,4 +1,4 @@
-package com.aifisheries.app.ui.screens
+﻿package com.aifisheries.app.ui.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -38,6 +38,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.aifisheries.app.R
 import com.aifisheries.app.data.model.RegisterRequest
+import com.aifisheries.app.data.model.AdminClaimRequest
 import com.aifisheries.app.data.model.UserRole
 import com.aifisheries.app.ui.theme.DeepOcean
 import com.aifisheries.app.ui.theme.OceanBlue
@@ -176,7 +177,7 @@ fun RegisterScreen(
             .padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        TextButton(onClick = onBack) { Text(if (isSomali) "← Dib" else "← Back") }
+        TextButton(onClick = onBack) { Text(if (isSomali) "â† Dib" else "â† Back") }
         Text(
             text = if (isSomali) "Is diiwaangeli" else "Register Account",
             style = MaterialTheme.typography.headlineSmall,
@@ -231,6 +232,111 @@ fun RegisterScreen(
             modifier = Modifier.fillMaxWidth().height(50.dp),
         ) {
             Text(if (isSomali) "Is diiwaangeli" else "Create Account")
+        }
+    }
+}
+
+@Composable
+fun AdminSetupScreen(
+    isSomali: Boolean,
+    errorMsg: String,
+    onBack: () -> Unit,
+    onClaim: (AdminClaimRequest) -> Unit,
+) {
+    var fullName by remember { mutableStateOf("") }
+    var email by remember { mutableStateOf("") }
+    var phone by remember { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(24.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        BrandLogoImage(modifier = Modifier.size(120.dp))
+
+        Text(
+            text = if (isSomali) "Samee Akoonka Maamulaha" else "Administrator Setup",
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Bold,
+            color = DeepOcean,
+        )
+
+        Text(
+            text = if (isSomali)
+                "Samee akoonkaaga rasmiga ah ee maamulka AI Fisheries."
+            else
+                "Create your official AI Fisheries administrator account.",
+            style = MaterialTheme.typography.bodyMedium,
+        )
+
+        OutlinedTextField(
+            value = fullName,
+            onValueChange = { fullName = it },
+            label = { Text(if (isSomali) "Magaca Buuxa" else "Full Name") },
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true,
+        )
+
+        OutlinedTextField(
+            value = email,
+            onValueChange = { email = it },
+            label = { Text("Email") },
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true,
+        )
+
+        OutlinedTextField(
+            value = phone,
+            onValueChange = { phone = it },
+            label = { Text(if (isSomali) "Telefoon" else "Phone") },
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true,
+        )
+
+        OutlinedTextField(
+            value = password,
+            onValueChange = { password = it },
+            label = { Text(if (isSomali) "Password (ugu yaraan 8)" else "Password (minimum 8)") },
+            visualTransformation = PasswordVisualTransformation(),
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true,
+        )
+
+        if (errorMsg.isNotBlank()) {
+            Text(
+                text = errorMsg,
+                color = MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.bodySmall,
+            )
+        }
+
+        Button(
+            onClick = {
+                onClaim(
+                    AdminClaimRequest(
+                        fullName = fullName.trim(),
+                        email = email.trim(),
+                        phone = phone.trim(),
+                        password = password,
+                    )
+                )
+            },
+            enabled = fullName.isNotBlank() &&
+                email.contains("@") &&
+                phone.isNotBlank() &&
+                password.length >= 8,
+            colors = ButtonDefaults.buttonColors(containerColor = DeepOcean),
+            modifier = Modifier.fillMaxWidth().height(50.dp),
+        ) {
+            Text(if (isSomali) "Samee Akoonka Admin" else "Create Admin Account")
+        }
+
+        TextButton(onClick = onBack) {
+            Text(if (isSomali) "Dib ugu noqo Login" else "Back to Login")
         }
     }
 }

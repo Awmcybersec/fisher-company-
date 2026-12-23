@@ -1,4 +1,4 @@
-package com.aifisheries.app.ui.navigation
+﻿package com.aifisheries.app.ui.navigation
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
@@ -16,12 +16,14 @@ import androidx.navigation.compose.rememberNavController
 import com.aifisheries.app.data.api.FisheriesApi
 import com.aifisheries.app.data.auth.TokenStore
 import com.aifisheries.app.data.model.AppSnapshot
+import com.aifisheries.app.data.model.AdminClaimRequest
 import com.aifisheries.app.data.model.LoginRequest
 import com.aifisheries.app.data.model.RegisterRequest
 import com.aifisheries.app.data.model.UserAccount
 import com.aifisheries.app.data.model.UserRole
 import com.aifisheries.app.ui.screens.AdminVerificationScreen
 import com.aifisheries.app.ui.screens.LoginScreen
+import com.aifisheries.app.ui.screens.AdminSetupScreen
 import com.aifisheries.app.ui.screens.MarketplaceScreen
 import com.aifisheries.app.ui.screens.OrdersScreen
 import com.aifisheries.app.ui.screens.ProductDetailScreen
@@ -39,6 +41,7 @@ fun AppNavGraph(api: FisheriesApi, tokenStore: TokenStore) {
     var currentUser by remember { mutableStateOf<UserAccount?>(null) }
     var snapshot by remember { mutableStateOf(AppSnapshot()) }
     var errorMsg by remember { mutableStateOf("") }
+    var needsAdminClaim by remember { mutableStateOf(false) }
 
     fun refreshState(onDone: (() -> Unit)? = null) {
         scope.launch {
@@ -47,6 +50,7 @@ fun AppNavGraph(api: FisheriesApi, tokenStore: TokenStore) {
                     if (res.ok) {
                         currentUser = res.user
                         snapshot = res.state
+                        needsAdminClaim = res.bootstrap.needsAdminClaim
                     }
                     onDone?.invoke()
                 }
@@ -59,7 +63,7 @@ fun AppNavGraph(api: FisheriesApi, tokenStore: TokenStore) {
 
     LaunchedEffect(Unit) {
         refreshState {
-            val dest = if (currentUser != null) "marketplace" else "login"
+            val dest = if (currentUser != null) "marketplace" else if (needsAdminClaim) "admin_setup" else "login"
             navController.navigate(dest) {
                 popUpTo("splash") { inclusive = true }
             }
@@ -101,6 +105,35 @@ fun AppNavGraph(api: FisheriesApi, tokenStore: TokenStore) {
                     onGoRegister = {
                         errorMsg = ""
                         navController.navigate("register")
+                    },
+                )
+            }
+            composable("admin_setup") {
+                AdminSetupScreen(
+                    isSomali = isSomali,
+                    errorMsg = errorMsg,
+                    onBack = { navController.navigate("login") },
+                    onClaim = { req ->
+                        errorMsg = ""
+                        scope.launch {
+                            runCatching { api.claimAdmin(req) }
+                                .onSuccess { res ->
+                                    if (res.ok && res.token != null && res.user != null) {
+                                        tokenStore.saveToken(res.token)
+                                        currentUser = res.user
+                                        needsAdminClaim = false
+                                        res.state?.let { snapshot = it }
+                                        navController.navigate("admin_verify") {
+                                            popUpTo("admin_setup") { inclusive = true }
+                                        }
+                                    } else {
+                                        errorMsg = res.error ?: "Admin setup failed"
+                                    }
+                                }
+                                .onFailure {
+                                    errorMsg = it.message ?: "Unable to create Admin account"
+                                }
+                        }
                     },
                 )
             }
@@ -199,3 +232,4 @@ fun AppNavGraph(api: FisheriesApi, tokenStore: TokenStore) {
         }
     }
 }
+
