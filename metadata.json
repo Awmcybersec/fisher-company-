@@ -1,0 +1,6 @@
+{
+  "name": "AI Fisheries Sales & Buyer Matching",
+  "description": "Mobile-first Somali seafood marketplace connecting fishermen, suppliers, buyers, and administrators with AI-assisted buyer-seller matching, purchase requests, orders, messaging, and bilingual English/Somali support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

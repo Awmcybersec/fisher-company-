@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">AI Fisheries Sales &amp; Buyer Matching</string>
+    <string name="tagline">Isku xir • Ganacso • Koboc</string>
+    <string name="sign_in">Gal</string>
+    <string name="register">Is diiwaangeli</string>
+    <string name="marketplace">Suuqa Kalluunka</string>
+    <string name="cart">Gaariga</string>
+    <string name="orders">Dalabyada</string>
+    <string name="evc_verify_payments">Xaqiiji EVC Plus</string>
+    <string name="evc_security_notice">Marnaba ha gelin PIN-ka EVC, OTP, ama furaha sirta. Xaqiijinta waa mid gacanta ah oo maamuluhu sameeyo.</string>
+    <string name="manual_verification_label">Xaqiijin gacanta ah oo maamuluhu sameeyo</string>
+    <string name="submit_payment">Dir xogta lacag-bixinta</string>
+    <string name="verify_payment">Xaqiiji Lacagta</string>
+    <string name="reject_payment">Diid Lacagta</string>
+    <string name="admin_note_required">Qoraalka xaqiijinta maamulaha waa waajib</string>
+    <string name="payment_gate_warning">Dalabka looma fasixi karo ilaa maamuluhu xaqiijiyo lacagta EVC Plus.</string>
+</resources>

@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">AI Fisheries Sales &amp; Buyer Matching</string>
+    <string name="tagline">Connect • Trade • Grow</string>
+    <string name="sign_in">Sign In</string>
+    <string name="register">Register</string>
+    <string name="marketplace">Fish Marketplace</string>
+    <string name="cart">Cart</string>
+    <string name="orders">Orders</string>
+    <string name="evc_verify_payments">Verify EVC Payments</string>
+    <string name="evc_security_notice">Never enter your EVC PIN, OTP, or password. Payment verification is performed manually by an administrator.</string>
+    <string name="manual_verification_label">Manual administrator verification</string>
+    <string name="submit_payment">Submit Payment Reference</string>
+    <string name="verify_payment">Verify Payment</string>
+    <string name="reject_payment">Reject Payment</string>
+    <string name="admin_note_required">Administrator verification note is required</string>
+    <string name="payment_gate_warning">Order cannot be released until an administrator verifies EVC Plus payment.</string>
+</resources>
