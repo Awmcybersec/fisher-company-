@@ -3,21 +3,21 @@
 
 ### A Smart Digital Marketplace for the Fisheries Industry
 
-AI Fisheries Sales & Buyer Matching is an Android application designed to connect fishermen, fish suppliers, traders, and buyers through a simple digital marketplace.
+AI Fisheries Sales & Buyer Matching is an Android application designed to connect fishermen, fish suppliers, traders, and buyers through a simple and accessible digital marketplace.
 
-The application helps users manage fish listings, discover available seafood products, place orders, and manage transactions.
+The platform helps users discover fish products, publish listings, manage orders, and handle payment verification.
 
 ## 🚀 Key Features
 
-- **User Registration & Login** – Users can create accounts and log in.
-- **Multiple User Roles** – Supports Administrators, Fishermen, Suppliers, Traders, and Buyers.
-- **Fish Marketplace** – Browse available fish products.
-- **Create Fish Listings** – Sellers can publish fish products with prices, quantities, and locations.
-- **Order Management** – Buyers can place orders and sellers can manage them.
-- **Payment Management** – Supports manual EVC transaction reference submission.
-- **Admin Verification** – Administrators can review and verify submitted payments.
-- **Local Data Storage** – Application data is stored locally on the device.
-- **Offline Operation** – Core application features work without requiring a cloud backend.
+- **User Registration & Login:** Create accounts and securely log in.
+- **Multiple User Roles:** Supports Administrators, Fishermen, Suppliers, Traders, and Buyers.
+- **Fish Marketplace:** Browse available fish products.
+- **Fish Listing Management:** Sellers can publish fish listings with prices, quantities, descriptions, and locations.
+- **Order Management:** Buyers can place orders, while sellers can manage order requests.
+- **Payment Management:** Supports manual EVC transaction reference submission.
+- **Admin Payment Verification:** Administrators can review and verify submitted payments.
+- **Local Data Storage:** Application data is stored on the device.
+- **Offline Functionality:** Core features work without requiring a cloud backend.
 
 ## 🛠️ Technologies Used
 
@@ -28,53 +28,53 @@ The application helps users manage fish listings, discover available seafood pro
 - Android SharedPreferences
 - JSON Data Storage
 
-## 📱 Download & Install
+## 📱 Download the Android App
 
-You can download the Android APK from the GitHub Releases page:
+Download the latest APK from the GitHub Releases page:
 
-### [⬇️ Download AI Fisheries Android APK](../../releases/latest
+### [⬇️ Download AI Fisheries APK](../../releases/latest)
 
-          
-**Installation steps:**
+### Installation Instructions
 
 1. Download the APK file.
-2. Open the downloaded file on your Android phone.
+2. Open the downloaded file on your Android device.
 3. Allow installation from unknown sources if requested.
-4. Tap Install.
-5. Open AI Fisheries and complete the initial administrator setup.
+4. Tap **Install**.
+5. Open the application and complete the initial administrator setup.
 
 ## 👥 User Roles
 
-| Role | Main Function |
+| User Role | Main Responsibilities |
 |---|---|
-| Administrator | Manage and verify payments |
-| Fisherman | Create and manage fish listings |
-| Supplier | Publish available fish products |
+| Administrator | Manage the application and verify payments |
+| Fisherman | Publish and manage fish listings |
+| Supplier | Provide available fish products |
 | Trader | Sell and manage fish products |
 | Buyer | Browse products and place orders |
 
-## 💾 Offline Data Storage
+## 💾 Offline Storage & Data Management
 
-This version is designed as a standalone offline MVP.
+This version is developed as a standalone Offline MVP.
 
-- User accounts and application data are stored locally.
+- User accounts and application data are stored locally on each device.
 - No Supabase or Faable backend is required.
-- No cloud server is required for core operations.
+- No cloud server is required for core application operations.
+- Each device maintains its own separate application data.
 
-**Important:** Data is stored separately on each device. Users on different phones cannot automatically share listings, accounts, or orders. Uninstalling the application may erase locally stored data.
+**Important:** Users on different devices cannot automatically share accounts, listings, or orders. Uninstalling the application may permanently remove locally stored data.
 
 ## 🎯 Project Objective
 
-The goal of AI Fisheries Sales & Buyer Matching is to improve access to digital fish markets, simplify fish sales and purchasing, and support better connections between fisheries businesses and customers.
+The objective of AI Fisheries Sales & Buyer Matching is to modernize the fisheries marketplace by providing a digital platform that simplifies fish trading, improves access to available products, and connects fishermen, suppliers, traders, and buyers.
 
-## 📌 Project Status
+## 📌 Project Information
 
-**Version:** 1.0 – Offline MVP
-
-**Platform:** Android
-
-**Distribution:** GitHub Releases
+- **Project Name:** AI Fisheries Sales & Buyer Matching
+- **Version:** 1.0 – Offline MVP
+- **Platform:** Android
+- **Development Language:** Kotlin
+- **Distribution:** GitHub Releases
 
 ---
 
-Developed as an AI-powered digital fisheries marketplace project.
+**Developed to support digital transformation in the fisheries industry.**
